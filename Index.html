@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد نسنس 🩵</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #061426;
+    color: #e4f5ff;
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, #225b8b66, transparent 35%),
+      radial-gradient(circle at 85% 75%, #164c8066, transparent 40%),
+      radial-gradient(circle at 50% 50%, #0c2745, transparent 80%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #bdeaff;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+header {
+    padding: 55px 20px 25px;
+}
+
+.small {
+    color: #83cfff;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+h1 {
+    color: #d5f2ff;
+    font-size: clamp(35px, 9vw, 53px);
+    margin: 22px 0;
+    text-shadow: 0 0 15px #65bdff, 0 0 40px #247bc5;
+}
+
+.subtitle {
+    color: #b5dcf5;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.emoji {
+    font-size: 48px;
+    margin: 20px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #65bdff);
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 12px;
+}
+
+button {
+    background: linear-gradient(135deg, #163c63, #347eae);
+    color: #effaff;
+    border: 1px solid #8acfff88;
+    border-radius: 30px;
+    padding: 13px 17px;
+    font-size: 14px;
+    font-family: Tahoma, sans-serif;
+    box-shadow: 0 0 18px #267ec544;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.page {
+    display: none;
+    padding: 20px 15px 55px;
+    animation: appear .7s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #bdeaff;
+    font-size: 26px;
+    margin: 22px 0;
+    text-shadow: 0 0 15px #399ce8;
+}
+
+.description {
+    color: #b5dcf5;
+    line-height: 2;
+    margin: 15px auto;
+    max-width: 340px;
+    font-size: 15px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: 350px;
+    margin: 15px auto;
+}
+
+#flowerCanvas {
+    height: 390px;
+}
+
+.letter {
+    background: linear-gradient(145deg, #143654ee, #091b31ee);
+    border: 1px solid #72c7ff66;
+    border-radius: 24px;
+    padding: 25px 20px;
+    max-width: 430px;
+    margin: 25px auto;
+    box-shadow: 0 0 35px #247bc533;
+    color: #e0f3ff;
+    font-size: 16px;
+    line-height: 2.3;
+}
+
+.decor {
+    font-size: 28px;
+    color: #a6dcff;
+    margin: 25px;
+}
+
+footer {
+    color: #83b9dd;
+    font-size: 12px;
+    padding: 30px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+    <div class="small">✧ هالموقع كله عشانك ✧</div>
+
+    <h1>كل عام وانتي بخير يا نسنس!</h1>
+
+    <div class="emoji">🎂</div>
+
+    <p class="subtitle">
+        جهزت لك شي صغير<br>
+        لأنك تستاهلين أحلى الأشياء يا بنت 🩵
+    </p>
+</header>
+
+<div class="buttons">
+    <button onclick="showPage('home')">البداية ✧</button>
+    <button onclick="showPage('heart')">قد ايش نحبك ♡</button>
+    <button onclick="showPage('flowers')">ورد لك ✿</button>
+    <button onclick="showPage('letter')">رسالة لك 💌</button>
+</div>
+
+<section id="home" class="page active">
+    <h2>هلا بأحلى نسنس!</h2>
+
+    <p class="description">
+        تدرين إنك من أحلى الناس اللي عرفتهم؟
+        الله لا يحرمني منك ولا من سوالفك
+        وضحكتك اللي تجيب السعادة.
+    </p>
+
+    <div class="decor">✧ ˚ · ☁️ · ˚ ✧</div>
+
+    <button onclick="showPage('heart')">
+        يلا شوفي المفاجأة ←
+    </button>
+</section>
+
+<section id="heart" class="page">
+    <h2>مكانك كبير عندي ♡</h2>
+
+    <p class="description">
+        جمعت لك هالكلمات عشان أذكرك
+        قد ايش أحبك يا أحلى صديقة.
+    </p>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <p class="description">
+        يا زين الصدفة اللي عرفتني عليك!
+    </p>
+</section>
+
+<section id="flowers" class="page">
+    <h2>هالورد لك يا نسنس ✿</h2>
+
+    <p class="description">
+        لو أقدر أعطيك كل ورد الدنيا كان عطيتك إياه،
+        بس خذي هذي هدية كبداية ههههه.
+    </p>
+
+    <canvas id="flowerCanvas"></canvas>
+
+    <p class="description">
+        تستاهلين الورد كله يا حلوة.
+    </p>
+</section>
+
+<section id="letter" class="page">
+    <h2>كلام من قلبي لك</h2>
+
+    <div class="letter">
+        نسنسسس، كل عام وانتي أجمل وأحلى شخص بحياتي،
+        والله إني محظوظة فيك وبوجودك معي، يا حظ أيامي
+        فيك ويا حظي أنا فيك بالذات. أتمنى لك أيام حلوة
+        كثر قلبك، وضحكات ما تخلص، وكل الأشياء اللي
+        تتمنينها تصير لك. أحبك قد الدنيا وأكثر، ولا
+        يحرمني منك ولا من سوالفك وضحكتك،
+        happy birthday يا أحلى نسنس بالدنيا. 🩵
+    </div>
+
+    <div class="decor">🎀 ✧ ☁️ ✧ 🎀</div>
+
+    <p class="description">
+        سويت لك هالموقع بكل حب<br>
+        عقبال سنين كثيرة نضحك ونسولف فيها سوا.
+    </p>
+</section>
+
+<footer>
+    أحلى صداقة وأحلى نسنس 🩵
+</footer>
+
+<script>
+
+// Floating stars
+const starBox = document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.textContent = Math.random() > .5 ? "✧" : "·";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 13) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    starBox.appendChild(star);
+}
+
+// Page navigation
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (id === "heart") drawHeart();
+    if (id === "flowers") drawFlowers();
+}
+
+// HEART MADE ONLY OF WORDS — NO BORDER
+let heartFrame = null;
+
+function drawHeart() {
+    if (heartFrame) cancelAnimationFrame(heartFrame);
+
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 380;
+    canvas.height = 350;
+
+    let t = 0;
+
+    function animate() {
+        if (!document.getElementById("heart").classList.contains("active")) {
+            heartFrame = null;
+            return;
+        }
+
+        ctx.clearRect(0, 0, 380, 350);
+        t += 0.025;
+
+        const pulse = 1 + Math.sin(t) * 0.012;
+
+        ctx.save();
+
+        ctx.translate(190, 170);
+        ctx.scale(pulse, pulse);
+        ctx.translate(-190, -170);
+
+        // Heart shape used only to contain the words
+        const heart = new Path2D();
+
+        heart.moveTo(190, 300);
+
+        heart.bezierCurveTo(165, 275, 35, 205, 35, 120);
+        heart.bezierCurveTo(35, 35, 135, 20, 190, 90);
+        heart.bezierCurveTo(245, 20, 345, 35, 345, 120);
+        heart.bezierCurveTo(345, 205, 215, 275, 190, 300);
+
+        heart.closePath();
+
+        // Words stay inside the heart shape
+        ctx.save();
+        ctx.clip(heart);
+
+        ctx.font = "11px Tahoma";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        ctx.shadowBlur = 3;
+        ctx.shadowColor = "#65caff";
+
+        for (let y = 48; y <= 290; y += 19) {
+            for (let x = 5; x <= 350; x += 62) {
+
+                ctx.fillStyle =
+                    Math.sin(x * 0.03 + y * 0.04 + t) > 0
+                    ? "#e5f8ff"
+                    : "#83d6ff";
+
+                ctx.fillText("I love you", x, y);
+            }
+        }
+
+        // Remove clipping without drawing an outline
+        ctx.restore();
+        ctx.restore();
+
+        heartFrame = requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+// THREE TEXT FLOWERS
+let flowerFrame = null;
+
+function drawFlowers() {
+    if (flowerFrame) cancelAnimationFrame(flowerFrame);
+
+    const canvas = document.getElementById("flowerCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 380;
+    canvas.height = 390;
+
+    let t = 0;
+
+    const flowers = [
+        { x: 75, y: 105, word: "Happy Birthday", size: 37 },
+        { x: 190, y: 80, word: "Nosnos", size: 43 },
+        { x: 305, y: 105, word: "Happy Birthday", size: 37 }
+    ];
+
+    function animate() {
+        if (!document.getElementById("flowers").classList.contains("active")) {
+            flowerFrame = null;
+            return;
+        }
+
+        ctx.clearRect(0, 0, 380, 390);
+        t += .018;
+
+        flowers.forEach((f, index) => {
+            const sway = Math.sin(t + index) * 3;
+
+            // Stem
+            ctx.beginPath();
+            ctx.moveTo(f.x, f.y + 20);
+            ctx.quadraticCurveTo(
+                f.x - 10 + sway,
+                f.y + 115,
+                f.x + sway,
+                370
+            );
+
+            ctx.strokeStyle = "#55b9ee";
+            ctx.lineWidth = 2.5;
+            ctx.shadowBlur = 9;
+            ctx.shadowColor = "#3fa9ed";
+            ctx.stroke();
+
+            // Leaves
+            ctx.fillStyle = "#398db9";
+
+            ctx.beginPath();
+            ctx.ellipse(f.x - 13 + sway, f.y + 70, 15, 6, -.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(f.x + 13 + sway, f.y + 95, 15, 6, .5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Petals with words
+            const petalCount = 8;
+
+            for (let i = 0; i < petalCount; i++) {
+                const angle = i * Math.PI * 2 / petalCount + t * .12;
+
+                const px = f.x + Math.cos(angle) * f.size + sway;
+                const py = f.y + Math.sin(angle) * f.size;
+
+                ctx.save();
+                ctx.translate(px, py);
+
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = "#69caff";
+
+                ctx.fillStyle = "#9de3ff";
+                ctx.font = index === 1 ? "bold 9px Tahoma" : "bold 7px Tahoma";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.fillText(f.word, 0, 0);
+
+                ctx.restore();
+            }
+
+            // Glowing flower centre
+            ctx.beginPath();
+            ctx.arc(f.x + sway, f.y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = "#e5faff";
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = "#a4e6ff";
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+        });
+
+        // Sparkles
+        ctx.fillStyle = "#c8efff";
+        ctx.font = "15px Tahoma";
+        ctx.textAlign = "center";
+
+        ctx.fillText("✧", 30, 45 + Math.sin(t) * 5);
+        ctx.fillText("✧", 350, 55 + Math.cos(t) * 5);
+        ctx.fillText("✧", 190, 260 + Math.sin(t + 1) * 5);
+
+        flowerFrame = requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
