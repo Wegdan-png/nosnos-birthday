@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيد ميلاد نسنس 🩵</title>
+<title>عيد ميلاد نسيبه 🩵</title>
 
 <style>
 * {
@@ -137,20 +136,30 @@ h2 {
     color: #b5dcf5;
     line-height: 2;
     margin: 15px auto;
-    max-width: 340px;
+    max-width: 370px;
     font-size: 15px;
 }
 
 canvas {
     display: block;
     width: 100%;
-    max-width: 380px;
-    height: 350px;
+    max-width: 700px;
+    height: auto;
     margin: 15px auto;
 }
 
+#heartCanvas {
+    max-width: 700px;
+}
+
 #flowerCanvas {
-    height: 390px;
+    max-width: 380px;
+}
+
+#skyCanvas {
+    max-width: 760px;
+    background: #02040a;
+    direction: ltr;
 }
 
 .letter {
@@ -187,7 +196,7 @@ footer {
 <header>
     <div class="small">✧ هالموقع كله عشانك ✧</div>
 
-    <h1>كل عام وانتي بخير يا نسنس!</h1>
+    <h1>كل عام وانتي بخير يا نسيبه!</h1>
 
     <div class="emoji">🎂</div>
 
@@ -201,11 +210,13 @@ footer {
     <button onclick="showPage('home')">البداية ✧</button>
     <button onclick="showPage('heart')">قد ايش نحبك ♡</button>
     <button onclick="showPage('flowers')">ورد لك ✿</button>
+    <button onclick="showPage('sky')">الشمس والقمر ☀️</button>
     <button onclick="showPage('letter')">رسالة لك 💌</button>
 </div>
 
 <section id="home" class="page active">
-    <h2>هلا بأحلى نسنس!</h2>
+
+    <h2>هلا بأحلى نسيبه!</h2>
 
     <p class="description">
         تدرين إنك من أحلى الناس اللي عرفتهم؟
@@ -218,39 +229,63 @@ footer {
     <button onclick="showPage('heart')">
         يلا شوفي المفاجأة ←
     </button>
+
 </section>
 
 <section id="heart" class="page">
-    <h2>مكانك كبير عندي ♡</h2>
+
+    <h2>I LOVE NOSAYBA ♡</h2>
 
     <p class="description">
-        جمعت لك هالكلمات عشان أذكرك
-        قد ايش أحبك يا أحلى صديقة.
+        أحبك بكل لغات العالم<br>
+        أحبك يا نسيبه 🩵
     </p>
 
-    <canvas id="heartCanvas"></canvas>
+    <canvas id="heartCanvas" width="760" height="680"></canvas>
 
     <p class="description">
-        يا زين الصدفة اللي عرفتني عليك!
+        35 لغة، ومعناها كلها شيء واحد: أحب نسيبه.
     </p>
+
 </section>
 
 <section id="flowers" class="page">
-    <h2>هالورد لك يا نسنس ✿</h2>
+
+    <h2>هالورد لك يا نسيبه ✿</h2>
 
     <p class="description">
         لو أقدر أعطيك كل ورد الدنيا كان عطيتك إياه،
         بس خذي هذي هدية كبداية ههههه.
     </p>
 
-    <canvas id="flowerCanvas"></canvas>
+    <canvas id="flowerCanvas" width="380" height="390"></canvas>
 
     <p class="description">
         تستاهلين الورد كله يا حلوة.
     </p>
+
+</section>
+
+<section id="sky" class="page">
+
+    <h2>الشمس والقمر ☀️🌙</h2>
+
+    <p class="description">
+        الشمس كلها jojo،
+        والقمر كله nosnos.
+        اثنين يدورون تحت نفس السما ✧
+    </p>
+
+    <canvas id="skyCanvas" width="760" height="560"></canvas>
+
+    <p class="description">
+        jojo & nosnos تحت نفس السما 🩵
+    </p>
+
 </section>
 
 <section id="letter" class="page">
+
     <h2>كلام من قلبي لك</h2>
 
     <div class="letter">
@@ -260,7 +295,7 @@ footer {
         كثر قلبك، وضحكات ما تخلص، وكل الأشياء اللي
         تتمنينها تصير لك. أحبك قد الدنيا وأكثر، ولا
         يحرمني منك ولا من سوالفك وضحكتك،
-        happy birthday يا أحلى نسنس بالدنيا. 🩵
+        happy birthday يا أحلى نسيبه بالدنيا. 🩵
     </div>
 
     <div class="decor">🎀 ✧ ☁️ ✧ 🎀</div>
@@ -269,121 +304,303 @@ footer {
         سويت لك هالموقع بكل حب<br>
         عقبال سنين كثيرة نضحك ونسولف فيها سوا.
     </p>
+
 </section>
 
 <footer>
-    أحلى صداقة وأحلى نسنس 🩵
+    أحلى صداقة وأحلى نسيبه 🩵
 </footer>
 
 <script>
 
-// Floating stars
+// =====================================
+// FLOATING BACKGROUND STARS
+// =====================================
+
 const starBox = document.getElementById("stars");
 
 for (let i = 0; i < 55; i++) {
     const star = document.createElement("span");
+
     star.className = "star";
     star.textContent = Math.random() > .5 ? "✧" : "·";
+
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.fontSize = (8 + Math.random() * 13) + "px";
     star.style.animationDelay = Math.random() * 3 + "s";
+
     starBox.appendChild(star);
 }
 
-// Page navigation
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
 function showPage(id) {
+
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
 
     document.getElementById(id).classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
     if (id === "heart") drawHeart();
     if (id === "flowers") drawFlowers();
+    if (id === "sky") drawSunMoon();
 }
 
-// HEART MADE ONLY OF WORDS — NO BORDER
+
+// =====================================
+// MULTILINGUAL HEART - REDESIGNED
+// =====================================
+
 let heartFrame = null;
 
+const loveWords = [
+    "I love you",
+    "أحبك",
+    "Te amo",
+    "Je t'aime",
+    "Ich liebe dich",
+    "Ti amo",
+    "Eu te amo",
+    "Seni seviyorum",
+    "Я люблю тебя",
+    "Я люблю тебе",
+    "Σ' αγαπώ",
+    "אני אוהב אותך",
+    "我爱你",
+    "愛してる",
+    "사랑해",
+    "Main tumse pyar",
+    "আমি তোমায় ভালোবাসি",
+    "Mujhe tumse mohabbat",
+    "Ik hou van jou",
+    "Jag älskar dig",
+    "Jeg elsker deg",
+    "Jeg elsker dig",
+    "Kocham cię",
+    "Miluji tě",
+    "Te iubesc",
+    "Szeretlek",
+    "Nakupenda",
+    "Aku cinta kamu",
+    "Saya sayang kamu",
+    "Mahal kita",
+    "Anh yêu em",
+    "ฉันรักคุณ",
+    "Mo nifẹ rẹ",
+    "Ina sonki",
+    "أحب نسيبه"
+];
+
 function drawHeart() {
+
     if (heartFrame) cancelAnimationFrame(heartFrame);
 
     const canvas = document.getElementById("heartCanvas");
     const ctx = canvas.getContext("2d");
 
-    canvas.width = 380;
-    canvas.height = 350;
+    const W = 760;
+    const H = 680;
 
-    let t = 0;
+    canvas.width = W;
+    canvas.height = H;
 
-    function animate() {
+    let startTime = null;
+    const words = [];
+
+    const fontSize = 13.5;
+    const rowGap = 21;
+
+    ctx.font = `bold ${fontSize}px Tahoma, Arial, sans-serif`;
+
+    // Build a real heart outline using a parametric curve.
+    const boundary = [];
+
+    for (let i = 0; i <= 720; i++) {
+
+        const t = (i / 720) * Math.PI * 2;
+
+        const x = 16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t);
+
+        boundary.push({
+            x: 380 + x * 18.5,
+            y: 330 - y * 17
+        });
+    }
+
+    // Find the horizontal heart boundaries row by row.
+    for (let y = 50; y <= 635; y += rowGap) {
+
+        const intersections = [];
+
+        for (let i = 0; i < boundary.length - 1; i++) {
+
+            const a = boundary[i];
+            const b = boundary[i + 1];
+
+            if ((a.y <= y && b.y > y) ||
+                (b.y <= y && a.y > y)) {
+
+                const x =
+                    a.x + (y - a.y) *
+                    (b.x - a.x) / (b.y - a.y);
+
+                intersections.push(x);
+            }
+        }
+
+        intersections.sort((a, b) => a - b);
+
+        // Each pair of intersections is an inside section.
+        for (let i = 0; i < intersections.length - 1; i += 2) {
+
+            const left = intersections[i] + 5;
+            const right = intersections[i + 1] - 5;
+
+            const available = right - left;
+
+            if (available < 35) continue;
+
+            const rowWords = [];
+            let totalWidth = 0;
+
+            let phraseIndex =
+                (Math.floor(y / rowGap) * 3 + i) % loveWords.length;
+
+            while (phraseIndex < loveWords.length * 3) {
+
+                const phrase =
+                    loveWords[phraseIndex % loveWords.length];
+
+                const width = ctx.measureText(phrase).width;
+                const gap = 8;
+
+                if (totalWidth + width > available) break;
+
+                rowWords.push({
+                    phrase: phrase,
+                    width: width
+                });
+
+                totalWidth += width + gap;
+                phraseIndex++;
+            }
+
+            // Center the row.
+            let x = (left + right - totalWidth + 8) / 2;
+
+            rowWords.forEach(item => {
+
+                const centerX = x + item.width / 2;
+
+                words.push({
+                    phrase: item.phrase,
+                    x: centerX,
+                    y: y,
+                    index: words.length,
+                    delay:
+                        Math.abs(centerX - 380) / 380 * 1.1
+                        + Math.abs(y - 390) / 300 * .45
+                });
+
+                x += item.width + 8;
+            });
+        }
+    }
+
+    const colors = [
+        "#ffc5bd",
+        "#ffaaa0",
+        "#ff8d83",
+        "#ff776f",
+        "#ffb5a8",
+        "#ffd6ca"
+    ];
+
+    function animate(timestamp) {
+
         if (!document.getElementById("heart").classList.contains("active")) {
             heartFrame = null;
             return;
         }
 
-        ctx.clearRect(0, 0, 380, 350);
-        t += 0.025;
+        if (!startTime) startTime = timestamp;
 
-        const pulse = 1 + Math.sin(t) * 0.012;
+        const elapsed = (timestamp - startTime) / 1000;
+
+        ctx.clearRect(0, 0, W, H);
+
+        const pulse = elapsed > 4
+            ? 1 + Math.sin(elapsed * 2.2) * .018
+            : 1;
 
         ctx.save();
 
-        ctx.translate(190, 170);
+        ctx.translate(W / 2, H / 2);
         ctx.scale(pulse, pulse);
-        ctx.translate(-190, -170);
+        ctx.translate(-W / 2, -H / 2);
 
-        // Heart shape used only to contain the words
-        const heart = new Path2D();
-
-        heart.moveTo(190, 300);
-
-        heart.bezierCurveTo(165, 275, 35, 205, 35, 120);
-        heart.bezierCurveTo(35, 35, 135, 20, 190, 90);
-        heart.bezierCurveTo(245, 20, 345, 35, 345, 120);
-        heart.bezierCurveTo(345, 205, 215, 275, 190, 300);
-
-        heart.closePath();
-
-        // Words stay inside the heart shape
-        ctx.save();
-        ctx.clip(heart);
-
-        ctx.font = "11px Tahoma";
-        ctx.textAlign = "left";
+        ctx.font = `bold ${fontSize}px Tahoma, Arial, sans-serif`;
+        ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        ctx.shadowBlur = 3;
-        ctx.shadowColor = "#65caff";
+        words.forEach(word => {
 
-        for (let y = 48; y <= 290; y += 19) {
-            for (let x = 5; x <= 350; x += 62) {
+            const progress = Math.max(
+                0,
+                Math.min(1, (elapsed - word.delay) / 1.2)
+            );
 
-                ctx.fillStyle =
-                    Math.sin(x * 0.03 + y * 0.04 + t) > 0
-                    ? "#e5f8ff"
-                    : "#83d6ff";
+            if (progress <= 0) return;
 
-                ctx.fillText("I love you", x, y);
-            }
-        }
+            ctx.globalAlpha = progress;
 
-        // Remove clipping without drawing an outline
-        ctx.restore();
+            ctx.fillStyle = colors[word.index % colors.length];
+            ctx.shadowColor = "#ff8b85";
+            ctx.shadowBlur = 7;
+
+            ctx.fillText(
+                word.phrase,
+                word.x,
+                word.y + (1 - progress) * 10
+            );
+        });
+
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+
         ctx.restore();
 
         heartFrame = requestAnimationFrame(animate);
     }
 
-    animate();
+    heartFrame = requestAnimationFrame(animate);
 }
 
-// THREE TEXT FLOWERS
+
+// =====================================
+// FLOWERS
+// =====================================
+
 let flowerFrame = null;
 
 function drawFlowers() {
+
     if (flowerFrame) cancelAnimationFrame(flowerFrame);
 
     const canvas = document.getElementById("flowerCanvas");
@@ -401,20 +618,23 @@ function drawFlowers() {
     ];
 
     function animate() {
+
         if (!document.getElementById("flowers").classList.contains("active")) {
             flowerFrame = null;
             return;
         }
 
         ctx.clearRect(0, 0, 380, 390);
+
         t += .018;
 
         flowers.forEach((f, index) => {
+
             const sway = Math.sin(t + index) * 3;
 
-            // Stem
             ctx.beginPath();
             ctx.moveTo(f.x, f.y + 20);
+
             ctx.quadraticCurveTo(
                 f.x - 10 + sway,
                 f.y + 115,
@@ -424,38 +644,48 @@ function drawFlowers() {
 
             ctx.strokeStyle = "#55b9ee";
             ctx.lineWidth = 2.5;
-            ctx.shadowBlur = 9;
-            ctx.shadowColor = "#3fa9ed";
             ctx.stroke();
 
-            // Leaves
             ctx.fillStyle = "#398db9";
 
             ctx.beginPath();
-            ctx.ellipse(f.x - 13 + sway, f.y + 70, 15, 6, -.5, 0, Math.PI * 2);
+            ctx.ellipse(
+                f.x - 13 + sway,
+                f.y + 70,
+                15, 6, -.5,
+                0, Math.PI * 2
+            );
             ctx.fill();
 
             ctx.beginPath();
-            ctx.ellipse(f.x + 13 + sway, f.y + 95, 15, 6, .5, 0, Math.PI * 2);
+            ctx.ellipse(
+                f.x + 13 + sway,
+                f.y + 95,
+                15, 6, .5,
+                0, Math.PI * 2
+            );
             ctx.fill();
 
-            // Petals with words
-            const petalCount = 8;
+            for (let i = 0; i < 8; i++) {
 
-            for (let i = 0; i < petalCount; i++) {
-                const angle = i * Math.PI * 2 / petalCount + t * .12;
+                const angle =
+                    i * Math.PI * 2 / 8 + t * .12;
 
-                const px = f.x + Math.cos(angle) * f.size + sway;
-                const py = f.y + Math.sin(angle) * f.size;
+                const px =
+                    f.x + Math.cos(angle) * f.size + sway;
+
+                const py =
+                    f.y + Math.sin(angle) * f.size;
 
                 ctx.save();
+
                 ctx.translate(px, py);
 
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = "#69caff";
-
                 ctx.fillStyle = "#9de3ff";
-                ctx.font = index === 1 ? "bold 9px Tahoma" : "bold 7px Tahoma";
+                ctx.font = index === 1
+                    ? "bold 9px Tahoma"
+                    : "bold 7px Tahoma";
+
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
 
@@ -464,18 +694,13 @@ function drawFlowers() {
                 ctx.restore();
             }
 
-            // Glowing flower centre
             ctx.beginPath();
             ctx.arc(f.x + sway, f.y, 5, 0, Math.PI * 2);
-            ctx.fillStyle = "#e5faff";
-            ctx.shadowBlur = 15;
-            ctx.shadowColor = "#a4e6ff";
-            ctx.fill();
 
-            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#e5faff";
+            ctx.fill();
         });
 
-        // Sparkles
         ctx.fillStyle = "#c8efff";
         ctx.font = "15px Tahoma";
         ctx.textAlign = "center";
@@ -488,6 +713,310 @@ function drawFlowers() {
     }
 
     animate();
+}
+
+
+// =====================================
+// GLOWING SUN AND CRESCENT MOON
+// =====================================
+
+let skyFrame = null;
+
+function drawSunMoon() {
+
+    if (skyFrame) cancelAnimationFrame(skyFrame);
+
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const W = 760;
+    const H = 560;
+
+    canvas.width = W;
+    canvas.height = H;
+
+    let startTime = null;
+
+    const stars = [];
+
+    for (let i = 0; i < 150; i++) {
+        stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            size: 7 + Math.random() * 12,
+            phase: Math.random() * Math.PI * 2,
+            symbol: ["+", "*", ".", "·", "✧"][i % 5]
+        });
+    }
+
+    function ease(t) {
+        return t * t * (3 - 2 * t);
+    }
+
+    // Glowing word-covered sun.
+    function drawSun(cx, cy, radius, rotation) {
+
+        const glow = ctx.createRadialGradient(
+            cx, cy, radius * .15,
+            cx, cy, radius * 1.35
+        );
+
+        glow.addColorStop(0, "#ffbd4a44");
+        glow.addColorStop(1, "#ff8c1600");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.font = "bold 12px monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const word = "jojo";
+        const wordWidth = ctx.measureText(word).width;
+
+        for (let y = -radius; y <= radius; y += 16) {
+
+            const halfWidth = Math.sqrt(
+                Math.max(0, radius * radius - y * y)
+            );
+
+            const offset = Math.sin(y / radius + rotation) * 7;
+
+            for (
+                let x = -halfWidth;
+                x <= halfWidth;
+                x += wordWidth + 5
+            ) {
+
+                const depth = Math.sqrt(
+                    Math.max(
+                        0,
+                        1 - (x * x + y * y) / (radius * radius)
+                    )
+                );
+
+                const colors = [
+                    "#8c3b10",
+                    "#bd6418",
+                    "#e58b24",
+                    "#ffb83d",
+                    "#ffe18a"
+                ];
+
+                const shade = Math.min(
+                    4,
+                    Math.floor(depth * 5)
+                );
+
+                ctx.globalAlpha = .55 + depth * .45;
+                ctx.fillStyle = colors[shade];
+
+                ctx.fillText(
+                    word,
+                    cx + x + offset,
+                    cy + y
+                );
+            }
+        }
+
+        ctx.restore();
+        ctx.globalAlpha = 1;
+    }
+
+    // A real crescent-shaped moon made of nosnos.
+    function drawMoon(cx, cy, radius, rotation) {
+
+        const glow = ctx.createRadialGradient(
+            cx - radius * .3,
+            cy,
+            radius * .1,
+            cx,
+            cy,
+            radius * 1.4
+        );
+
+        glow.addColorStop(0, "#55baff44");
+        glow.addColorStop(1, "#287dff00");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+
+        // Rotate the crescent slightly.
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.sin(rotation) * .12);
+
+        // Clip all text to a crescent shape.
+        const crescent = new Path2D();
+
+        crescent.arc(0, 0, radius, 0, Math.PI * 2);
+        crescent.arc(
+            radius * .43,
+            -radius * .05,
+            radius * .91,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.clip(crescent, "evenodd");
+
+        const word = "nosnos";
+
+        ctx.font = "bold 12px monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const wordWidth = ctx.measureText(word).width;
+
+        const colors = [
+            "#102d78",
+            "#17499a",
+            "#247bc3",
+            "#48b4ed",
+            "#9be4ff"
+        ];
+
+        for (let y = -radius; y <= radius; y += 15) {
+
+            for (
+                let x = -radius;
+                x <= radius;
+                x += wordWidth + 4
+            ) {
+
+                const distance = Math.sqrt(x * x + y * y);
+
+                const depth = Math.max(
+                    0,
+                    1 - distance / radius
+                );
+
+                const shade = Math.min(
+                    4,
+                    Math.floor(depth * 5)
+                );
+
+                ctx.globalAlpha = .65 + depth * .35;
+                ctx.fillStyle = colors[shade];
+
+                ctx.fillText(
+                    word,
+                    x + Math.sin(y / radius + rotation) * 4,
+                    y
+                );
+            }
+        }
+
+        ctx.restore();
+        ctx.globalAlpha = 1;
+    }
+
+    function animate(timestamp) {
+
+        if (!document.getElementById("sky").classList.contains("active")) {
+            skyFrame = null;
+            return;
+        }
+
+        if (!startTime) startTime = timestamp;
+
+        const elapsed = (timestamp - startTime) / 1000;
+        const cycle = elapsed % 12;
+
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = "#02040a";
+        ctx.fillRect(0, 0, W, H);
+
+        // Twinkling stars.
+        stars.forEach(star => {
+
+            const opacity =
+                .3 + .7 *
+                ((Math.sin(elapsed * 2 + star.phase) + 1) / 2);
+
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = "#dceaff";
+            ctx.font = `${star.size}px monospace`;
+            ctx.textAlign = "center";
+
+            ctx.fillText(star.symbol, star.x, star.y);
+        });
+
+        ctx.globalAlpha = 1;
+
+        // Smooth orbital movement.
+        let sunX;
+        let moonX;
+
+        if (cycle < 3) {
+
+            sunX = 195;
+            moonX = 565;
+
+        } else if (cycle < 6) {
+
+            const p = ease((cycle - 3) / 3);
+
+            sunX = 195 + 185 * p;
+            moonX = 565 - 185 * p;
+
+        } else if (cycle < 9) {
+
+            const p = ease((cycle - 6) / 3);
+
+            sunX = 380 + 185 * p;
+            moonX = 380 - 185 * p;
+
+        } else {
+
+            sunX = 565;
+            moonX = 195;
+        }
+
+        // Draw the sun first and moon second.
+        drawSun(
+            sunX,
+            280,
+            135,
+            elapsed * .8
+        );
+
+        drawMoon(
+            moonX,
+            280,
+            112,
+            elapsed * 1.1
+        );
+
+        // Extra stars.
+        ctx.globalAlpha = .8;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "18px monospace";
+        ctx.textAlign = "center";
+
+        ctx.fillText("+", 80, 100);
+        ctx.fillText("*", 680, 160);
+        ctx.fillText("+", 120, 460);
+        ctx.fillText("✧", 640, 430);
+
+        ctx.globalAlpha = 1;
+
+        skyFrame = requestAnimationFrame(animate);
+    }
+
+    skyFrame = requestAnimationFrame(animate);
 }
 
 </script>
